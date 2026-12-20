@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>중·고등학생 3대 성향(MBTI·DISC·HEXACO) 학업·진로·AI 코칭 진단 | by SIO Co., Ltd.</title>
+  <meta name="description" content="MBTI·DISC·HEXACO 3가지를 한 번에! 2028~2031 대입개편(내신 5등급제·통합수능·고교학점제) 맞춤 공부법, 추천 학과, 목표 대학 전략 및 AI 1:1 입시 코칭 프롬프트 자동 생성." />
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --soft: #f8fafc;
+      --navy: #0f172a;
+      --primary: #1e3a8a;
+      --indigo: #4f46e5;
+      --teal: #0f766e;
+      --amber: #b45309;
+      --amber-bg: #fffbeb;
+      --rose: #be123c;
+      --rose-bg: #fff1f2;
+      --green: #15803d;
+      --green-bg: #f0fdf4;
+      --text: #0f172a;
+      --sub: #475569;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 20px;
+      --shadow: 0 8px 28px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Top Header Bar */
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 820px; margin: 0 auto; padding: 12px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .brand { display: flex; align-items: baseline; gap: 8px; cursor: pointer; flex-wrap: wrap; }
+    .brand-title { font-size: 16px; font-weight: 900; color: var(--navy); letter-spacing: -0.02em; }
+    .brand-sub { font-size: 11px; font-weight: 800; color: var(--indigo); background: #eef2ff; padding: 2px 8px; border-radius: 999px; }
+    .brand-by { font-size: 11.5px; font-weight: 800; color: var(--muted); }
+
+    .container { max-width: 820px; margin: 0 auto; padding: 18px 16px 64px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 26px 24px;
+      margin-bottom: 16px;
+    }
+    .hidden { display: none !important; }
+
+    /* Landing */
+    .hero { text-align: center; padding-bottom: 16px; }
+    .hero-badge {
+      display: inline-block; background: linear-gradient(135deg, #eef2ff, #e0f2fe);
+      color: var(--primary); font-size: 12px; font-weight: 900;
+      padding: 5px 14px; border-radius: 999px; margin-bottom: 12px; border: 1px solid #bfdbfe;
+    }
+    .hero-title {
+      font-size: 27px; font-weight: 900; line-height: 1.32;
+      letter-spacing: -0.03em; color: var(--navy); margin-bottom: 10px; word-break: keep-all;
+    }
+    .hero-desc {
+      font-size: 14.5px; color: var(--sub); max-width: 610px; margin: 0 auto 20px; word-break: keep-all;
+    }
+
+    .pill-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 22px; }
+    .pill-box {
+      background: var(--soft); border: 1px solid var(--border); border-radius: 14px; padding: 14px 13px; text-align: left;
+    }
+    .pill-box strong { display: block; font-size: 13.5px; color: var(--navy); margin-bottom: 4px; }
+    .pill-box span { font-size: 12px; color: var(--sub); line-height: 1.48; display: block; word-break: keep-all; }
+
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 18px; }
+    .field label { display: block; font-size: 12.5px; font-weight: 800; color: var(--sub); margin-bottom: 6px; }
+    .field input, .field select {
+      width: 100%; padding: 12px 13px; border: 1.5px solid var(--border); border-radius: 11px;
+      font-family: inherit; font-size: 14px; color: var(--text); background: #fff; outline: none;
+      transition: border-color 0.15s;
+    }
+    .field input:focus, .field select:focus { border-color: var(--indigo); }
+
+    .btn-primary {
+      width: 100%; background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 52%, #4f46e5 100%);
+      color: #fff; border: none; border-radius: 14px; padding: 16px 18px;
+      font-size: 16.5px; font-weight: 900; cursor: pointer;
+      box-shadow: 0 8px 22px rgba(30, 58, 138, 0.25); transition: transform 0.12s, opacity 0.15s;
+    }
+    .btn-primary:hover { opacity: 0.95; }
+    .btn-primary:active { transform: scale(0.99); }
+
+    .btn-secondary {
+      width: 100%; background: #fff; color: var(--navy); border: 1.5px solid var(--border);
+      border-radius: 12px; padding: 12px 16px; font-size: 13.5px; font-weight: 800; cursor: pointer; margin-top: 10px;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .btn-secondary:hover { background: var(--soft); border-color: #cbd5e1; }
+
+    /* Quiz */
+    .part-tabs { display: flex; gap: 6px; margin-bottom: 14px; }
+    .part-tab {
+      flex: 1; text-align: center; font-size: 12px; font-weight: 800; padding: 8px 6px;
+      border-radius: 10px; background: var(--soft); color: var(--muted); border: 1px solid var(--border);
+      transition: all 0.2s;
+    }
+    .part-tab.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .part-tab.done { background: var(--green-bg); color: var(--green); border-color: #bbf7d0; }
+
+    .progress-head { display: flex; justify-content: space-between; font-size: 13px; font-weight: 800; color: var(--sub); margin-bottom: 7px; }
+    .progress-bg { width: 100%; height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-bottom: 22px; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #1e3a8a, #6366f1); border-radius: 999px; transition: width 0.22s ease; }
+
+    .q-badge {
+      display: inline-block; font-size: 12px; font-weight: 800; color: var(--indigo);
+      background: #eef2ff; padding: 4px 11px; border-radius: 999px; margin-bottom: 10px;
+    }
+    .q-prompt { font-size: 19px; font-weight: 900; color: var(--navy); line-height: 1.45; margin-bottom: 18px; word-break: keep-all; }
+
+    .opt-list { display: flex; flex-direction: column; gap: 11px; margin-bottom: 20px; }
+    .opt-btn {
+      width: 100%; text-align: left; padding: 16px; border: 2px solid var(--border);
+      border-radius: 14px; background: #fff; cursor: pointer; display: flex; align-items: flex-start; gap: 12px;
+      transition: all 0.14s ease; font-family: inherit;
+    }
+    .opt-btn:hover { border-color: #93c5fd; background: #f8fafc; transform: translateY(-1px); }
+    .opt-btn.selected { border-color: var(--indigo); background: #eef2ff; box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14); }
+    .opt-tag {
+      flex-shrink: 0; width: 28px; height: 28px; border-radius: 8px; background: var(--soft);
+      border: 1px solid var(--border); color: var(--sub); font-size: 12.5px; font-weight: 900;
+      display: flex; align-items: center; justify-content: center; margin-top: 1px;
+    }
+    .opt-btn.selected .opt-tag { background: var(--indigo); color: #fff; border-color: var(--indigo); }
+    .opt-text { font-size: 15px; font-weight: 700; color: var(--text); line-height: 1.5; word-break: keep-all; }
+
+    .likert-wrap { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 22px; }
+    .likert-btn {
+      padding: 15px 6px; border: 2px solid var(--border); border-radius: 14px; background: #fff;
+      cursor: pointer; text-align: center; transition: all 0.14s; font-family: inherit;
+    }
+    .likert-btn:hover { border-color: #93c5fd; background: #f8fafc; }
+    .likert-btn.selected { border-color: var(--indigo); background: #eef2ff; box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14); }
+    .likert-num { font-size: 19px; font-weight: 900; color: var(--navy); display: block; margin-bottom: 3px; }
+    .likert-lbl { font-size: 11px; font-weight: 800; color: var(--sub); display: block; word-break: keep-all; }
+
+    .quiz-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid var(--border); }
+    .btn-ghost {
+      background: var(--soft); border: 1px solid var(--border); color: var(--sub);
+      padding: 9px 16px; border-radius: 10px; font-size: 13.5px; font-weight: 800; cursor: pointer;
+      font-family: inherit; transition: background 0.15s;
+    }
+    .btn-ghost:hover:not(:disabled) { background: #e2e8f0; color: var(--navy); }
+    .btn-ghost:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    /* Result Hero */
+    .res-hero { color: #fff; border: none; text-align: center; padding: 30px 22px; }
+    .res-who { font-size: 13.5px; color: rgba(255,255,255,0.88); font-weight: 700; margin-bottom: 12px; }
+    .res-av {
+      width: 136px; height: 136px; margin: 0 auto 14px; border-radius: 50%;
+      background: rgba(255,255,255,0.18); border: 4px solid rgba(255,255,255,0.4); padding: 4px;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.22);
+    }
+    .res-nick { font-size: 27px; font-weight: 900; line-height: 1.25; margin-bottom: 6px; word-break: keep-all; }
+    .res-sub { font-size: 14.5px; color: rgba(255,255,255,0.92); font-weight: 700; margin-bottom: 13px; word-break: keep-all; }
+    .res-pills { display: flex; justify-content: center; gap: 7px; flex-wrap: wrap; margin-bottom: 15px; }
+    .res-pill {
+      background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.28);
+      padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 800;
+    }
+    .res-quote {
+      background: rgba(0,0,0,0.22); border-radius: 13px; padding: 13px 16px;
+      font-size: 14.5px; font-weight: 700; color: #f8fafc; max-width: 590px; margin: 0 auto; word-break: keep-all;
+    }
+
+    .sec-title {
+      font-size: 17px; font-weight: 900; color: var(--navy); margin-bottom: 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    .sec-badge { font-size: 11.5px; font-weight: 800; padding: 3px 10px; border-radius: 999px; background: #eef2ff; color: var(--indigo); }
+
+    /* AI Prompt Box */
+    .ai-card {
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 60%, #312e81 100%);
+      color: #fff; border: none;
+    }
+    .ai-card .sec-title { color: #fff; }
+    .ai-card .sec-badge { background: rgba(253, 230, 138, 0.2); color: #fde68a; }
+    .ai-desc { font-size: 13.5px; color: #e2e8f0; margin-bottom: 12px; word-break: keep-all; }
+    .ai-textarea {
+      width: 100%; min-height: 185px; padding: 13px; border-radius: 12px;
+      border: 1.5px solid rgba(255,255,255,0.22); background: rgba(15, 23, 42, 0.72);
+      color: #f8fafc; font-family: 'Malgun Gothic', monospace; font-size: 12.5px; line-height: 1.55;
+      margin-bottom: 12px; resize: vertical;
+    }
+    .btn-ai-copy {
+      width: 100%; background: linear-gradient(135deg, #f59e0b, #fbbf24);
+      color: #0f172a; border: none; border-radius: 13px; padding: 15px 16px;
+      font-size: 15.5px; font-weight: 900; cursor: pointer;
+      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.3); font-family: inherit;
+    }
+    .btn-ai-copy:hover { opacity: 0.95; }
+
+    /* Bars */
+    .bar-row { margin-bottom: 12px; }
+    .bar-row:last-child { margin-bottom: 0; }
+    .bar-head { display: flex; justify-content: space-between; font-size: 13px; font-weight: 800; margin-bottom: 5px; gap: 8px; }
+    .bar-track { height: 11px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.5s ease; }
+
+    .tag-wrap { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .tag {
+      background: #eff6ff; color: var(--primary); border: 1px solid #bfdbfe;
+      font-size: 13px; font-weight: 800; padding: 6px 12px; border-radius: 10px;
+    }
+    .tag.subj { background: #f0fdf4; color: var(--green); border-color: #bbf7d0; }
+
+    .univ-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 14px 0; }
+    .univ-box { border-radius: 14px; padding: 14px 13px; border: 1.5px solid var(--border); background: var(--soft); }
+    .univ-box.dream { background: #eef2ff; border-color: #c7d2fe; }
+    .univ-box.fit { background: #f0fdf4; border-color: #bbf7d0; }
+    .univ-box.safe { background: #fffbeb; border-color: #fde68a; }
+    .univ-box span { display: block; font-size: 11.5px; font-weight: 900; margin-bottom: 4px; }
+    .univ-box strong { display: block; font-size: 14.5px; color: var(--navy); margin-bottom: 5px; line-height: 1.35; }
+    .univ-box p { font-size: 12px; color: var(--sub); line-height: 1.45; word-break: keep-all; }
+
+    .notice-box {
+      background: #f8fafc; border-left: 4px solid var(--indigo); border-radius: 10px;
+      padding: 12px 14px; font-size: 12.5px; color: var(--sub); line-height: 1.55; margin-top: 12px; word-break: keep-all;
+    }
+
+    .insight-list { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    .insight-list li {
+      padding: 12px 14px; background: var(--soft); border: 1px solid var(--border);
+      border-radius: 12px; font-size: 14px; word-break: keep-all;
+    }
+    .insight-list li.warn { background: var(--rose-bg); border-color: #fecdd3; }
+    .insight-list li.good { background: #eef2ff; border-color: #c7d2fe; }
+    .insight-list li.teal { background: #f0fdfa; border-color: #99f6e4; }
+
+    .action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .btn-act {
+      padding: 13px 14px; border-radius: 12px; font-size: 13.5px; font-weight: 800;
+      cursor: pointer; border: 1.5px solid var(--border); background: #fff; color: var(--text);
+      font-family: inherit;
+    }
+    .btn-act.dark { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .btn-act.indigo { background: var(--indigo); color: #fff; border-color: var(--indigo); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65); z-index: 100;
+      display: flex; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal {
+      background: #fff; border-radius: 18px; max-width: 540px; width: 100%; max-height: 88vh;
+      display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    }
+    .modal-head { padding: 14px 18px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .modal-close { border: none; background: var(--soft); width: 32px; height: 32px; border-radius: 8px; font-size: 20px; cursor: pointer; }
+    .modal-body { padding: 18px; overflow-y: auto; text-align: center; }
+
+    .toast {
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px);
+      background: #0f172a; color: #fff; padding: 11px 20px; border-radius: 999px;
+      font-size: 13px; font-weight: 700; opacity: 0; pointer-events: none; transition: all 0.25s; z-index: 200;
+      text-align: center; max-width: 92vw;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .site-footer { text-align: center; font-size: 12px; color: var(--muted); padding: 10px 16px 32px; }
+
+    @media (max-width: 640px) {
+      .card { padding: 20px 16px; }
+      .hero-title { font-size: 22px; }
+      .pill-3, .form-grid, .univ-grid, .action-grid { grid-template-columns: 1fr; }
+      .likert-wrap { gap: 5px; }
+      .likert-lbl { font-size: 10px; }
+      .res-nick { font-size: 23px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" id="brandHome">
+        <span class="brand-title">3대 성향 학업·진로 진단</span>
+        <span class="brand-sub">AI 입시·공부 코칭</span>
+        <span class="brand-by">by SIO Co., Ltd.</span>
+      </div>
+      <button type="button" class="btn-ghost" id="btnTopHome" style="padding:6px 12px; font-size:12px;">처음으로</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== SCREEN 1: LANDING ==================== -->
+    <section id="viewLanding" class="card">
+      <div class="hero">
+        <span class="hero-badge">MBTI × DISC × HEXACO 3-in-1 · 32문항 4분 컷</span>
+        <h1 class="hero-title">내 공부 두뇌와 진로 DNA,<br />어디 대학·무슨 과가 딱 맞을까?</h1>
+        <p class="hero-desc">
+          <strong>생각(MBTI) · 행동(DISC) · 성실/탐구/멘탈(HEXACO)</strong> 3가지를 교차 분석해
+          <strong>2028~2031 대입개편(내신 5등급제·통합수능·고교학점제)</strong> 맞춤 공부법과 추천 학과를 뽑고,
+          <strong>AI(제미나이·챗GPT) 1:1 입시 코칭용 데이터</strong>까지 한 번에 만들어 드립니다.
+        </p>
+      </div>
+
+      <div class="pill-3">
+        <div class="pill-box">
+          <strong>Part 1 · MBTI (12문항)</strong>
+          <span>공부 충전 방식, 이해 스타일, 계획 리듬을 동점 없이 정확히 진단합니다.</span>
+        </div>
+        <div class="pill-box">
+          <strong>Part 2 · DISC (8문항)</strong>
+          <span>조별과제, 킬러문제, 시험 멘탈 등 실전 행동 패턴을 분석합니다.</span>
+        </div>
+        <div class="pill-box">
+          <strong>Part 3 · HEXACO (12문항)</strong>
+          <span>성실성(C)·탐구 개방성(O)·시험 불안(E)까지 정밀 측정해 전형을 매칭합니다.</span>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="inpName">이름 또는 닉네임 (선택)</label>
+          <input type="text" id="inpName" placeholder="예: 민준, 서연" maxlength="12" />
+        </div>
+        <div class="field">
+          <label for="selGrade">현재 학년</label>
+          <select id="selGrade">
+            <option value="mid">중학생 (예비고 · 2030~2032 대입)</option>
+            <option value="high1" selected>고1~고2 (5등급제 · 2028~2029 대입)</option>
+            <option value="high3">고3 (수능 직전 실전 모드)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="selTier">현재 내신 / 모의고사 감각</label>
+          <select id="selTier">
+            <option value="top1">최상위권 (내신 1등급대 / 상위 10% 이내)</option>
+            <option value="top2" selected>상위권 (내신 2등급대 / 상위 11~34%)</option>
+            <option value="mid3">중상위권 (내신 3등급대 / 상위 35~66%)</option>
+            <option value="grow">잠재력 대기중 (아직 감이 안 잡힘 / 지금부터 시작!)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="selInterest">관심 계열 / 희망 진로 (선택)</label>
+          <select id="selInterest">
+            <option value="none">아직 미정 (성향에 맞춰 추천!)</option>
+            <option value="med">의약학·생명·보건 계열</option>
+            <option value="eng">공학·AI·반도체·SW 계열</option>
+            <option value="biz">경영·경제·금융·법정 계열</option>
+            <option value="hum">인문·교육·심리·미디어 계열</option>
+            <option value="art">예체능·디자인·창업/크리에이터</option>
+          </select>
+        </div>
+      </div>
+
+      <button type="button" class="btn-primary" id="btnStart">4분 만에 내 학업·진로·AI 코칭 리포트 보기 →</button>
+      <button type="button" class="btn-secondary" id="btnSample">⚡ 32문항 미리보기 · 샘플 결과 바로 보기 (테스트용)</button>
+    </section>
+
+    <!-- ==================== SCREEN 2: 32-QUESTION QUIZ ==================== -->
+    <section id="viewQuiz" class="card hidden">
+      <div class="part-tabs">
+        <div class="part-tab active" id="tab1">1. MBTI (12)</div>
+        <div class="part-tab" id="tab2">2. DISC (8)</div>
+        <div class="part-tab" id="tab3">3. HEXACO (12)</div>
+      </div>
+      <div class="progress-head">
+        <span id="progText">1 / 32</span>
+        <span id="remainText">31문항 남음</span>
+      </div>
+      <div class="progress-bg"><div class="progress-fill" id="progFill"></div></div>
+
+      <span class="q-badge" id="qBadge">Part 1 · MBTI</span>
+      <div class="q-prompt" id="qPrompt"></div>
+      <div id="qBody"></div>
+
+      <div class="quiz-footer">
+        <button type="button" class="btn-ghost" id="btnPrev">← 이전</button>
+        <button type="button" class="btn-ghost" id="btnNext">다음 →</button>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 3: RESULT REPORT ==================== -->
+    <div id="viewResult" class="hidden">
+      <!-- Hero Card -->
+      <section class="card res-hero" id="resHero">
+        <div class="res-who" id="resWho"></div>
+        <div class="res-av" id="resAv"></div>
+        <div class="res-nick" id="resNick"></div>
+        <div class="res-sub" id="resSub"></div>
+        <div class="res-pills" id="resPills"></div>
+        <div class="res-quote" id="resQuote"></div>
+      </section>
+
+      <!-- TOP PRIORITY: AI Coaching Prompt Copy -->
+      <section class="card ai-card">
+        <h2 class="sec-title">🤖 AI(제미나이·챗GPT) 1:1 입시·공부 코칭용 데이터 복사 <span class="sec-badge">바로 붙여넣기</span></h2>
+        <p class="ai-desc">
+          아래 버튼을 눌러 복사한 뒤 <strong>AI 채팅창에 그대로 붙여넣기</strong> 하세요! 나의 MBTI·DISC·HEXACO 정밀 수치와 함께
+          <strong>평일·주말 공부 루틴 · 과목별 공부법 · 세특 탐구 주제 3개 · 목표 대학 로드맵 · 시험 멘탈 관리법</strong>을 1:1로 상담받을 수 있습니다.
+        </p>
+        <textarea id="aiPromptBox" class="ai-textarea" readonly></textarea>
+        <button type="button" class="btn-ai-copy" id="btnCopyAi">📋 AI 맞춤 입시·공부 코칭 프롬프트 전체 복사하기</button>
+      </section>
+
+      <!-- Section 1: Dashboard -->
+      <section class="card">
+        <h2 class="sec-title">1. 나의 3대 성향 통합 대시보드 <span class="sec-badge">MBTI · DISC · HEXACO</span></h2>
+        <div id="discSummaryBox" style="background:var(--soft); border:1px solid var(--border); border-radius:14px; padding:14px 16px; margin-bottom:16px;"></div>
+        <h3 style="font-size:14.5px; font-weight:900; color:var(--navy); margin-bottom:10px;">HEXACO 학습·진로 6대 지표 (100점 환산)</h3>
+        <div id="hexBars"></div>
+      </section>
+
+      <!-- Section 2: Cross-Analysis -->
+      <section class="card">
+        <h2 class="sec-title">2. 3가지 검사 교차 분석 [숨은 공부 DNA] <span class="sec-badge">핵심 처방</span></h2>
+        <ul class="insight-list" id="crossInsights"></ul>
+      </section>
+
+      <!-- Section 3: Majors, Subjects, Seteuk -->
+      <section class="card">
+        <h2 class="sec-title">3. 나에게 찰떡인 추천 학과 &amp; 고교학점제 과목 <span class="sec-badge">2022 개정 교육과정</span></h2>
+        <div style="font-size:13px; font-weight:800; color:var(--sub); margin-bottom:8px;">추천 학과 TOP 5 (성향 × 관심 계열 반영)</div>
+        <div class="tag-wrap" id="majorTags"></div>
+        <div style="font-size:13px; font-weight:800; color:var(--sub); margin-bottom:8px;">세특·전공 적합성 살리는 추천 선택과목</div>
+        <div class="tag-wrap" id="subjTags"></div>
+        <div style="font-size:13px; font-weight:800; color:var(--sub); margin-bottom:8px;">바로 써먹는 세특(탐구 보고서) 주제 추천 2선</div>
+        <ul class="insight-list" id="seteukList" style="margin-bottom:12px;"></ul>
+        <div class="notice-box" id="gradeAdvice"></div>
+      </section>
+
+      <!-- Section 4: Admission Tracks & Univ Spectrum -->
+      <section class="card">
+        <h2 class="sec-title">4. 나에게 유리한 대입 전형 &amp; 목표 대학 스펙트럼 <span class="sec-badge">2028~2031 대입 기준</span></h2>
+        <div id="trackBars" style="margin-bottom:16px;"></div>
+        <div class="univ-grid" id="univGrid"></div>
+        <div class="notice-box">
+          <strong>※ 안내 (추정 시뮬레이션):</strong> 성향만으로 대학이 결정되지는 않습니다. 위 대학 스펙트럼은 <strong>현재 선택한 성적대 + 성향별 대입 전형 적합도 + 성실성(C)/탐구력(O)</strong>을 조합해 <em>"지금 강점을 살렸을 때 노려볼 수 있는 현실 목표 및 점프업 구간(추정)"</em>을 제시한 가이드입니다.
+        </div>
+      </section>
+
+      <!-- Section 5: Study Strategy & Daily Routine -->
+      <section class="card">
+        <h2 class="sec-title">5. 앞으로 공부는 이렇게! [맞춤형 학습 전략 &amp; 하루 루틴] <span class="sec-badge">오늘부터 바로 실천</span></h2>
+        <ul class="insight-list" id="studyPlan"></ul>
+      </section>
+
+      <!-- Section 6: Save & Share -->
+      <section class="card">
+        <h2 class="sec-title">결과 카드 저장 &amp; 공유하기</h2>
+        <div class="action-grid">
+          <button type="button" class="btn-act dark" id="btnSavePng">내 학업·진로 카드 저장 (PNG)</button>
+          <button type="button" class="btn-act indigo" id="btnCopyShort">부모님·친구 공유용 간단 요약 복사</button>
+        </div>
+        <button type="button" class="btn-secondary" id="btnRestart">처음부터 다시 테스트하기</button>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    중·고등학생 3대 성향(MBTI·DISC·HEXACO) 학업·진로 정밀 진단 · 2028~2031 대입개편 반영 · <strong>by SIO Co., Ltd.</strong>
+  </footer>
+
+  <!-- PNG Preview Modal -->
+  <div id="modalPng" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 style="font-size:16px; font-weight:900;">나의 학업·진로 DNA 결과 카드</h3>
+        <button type="button" class="modal-close" id="btnClosePng">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size:12.5px; color:var(--sub); margin-bottom:10px;">이미지를 길게 눌러 저장하거나 아래 다운로드 버튼을 눌러주세요.</p>
+        <img id="pngImg" alt="결과 카드" style="width:100%; max-width:390px; border-radius:14px; border:1px solid var(--border);" />
+        <button type="button" class="btn-primary" id="btnDlPng" style="margin-top:12px; padding:12px;">이미지 파일로 다운로드 (.png)</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ==================== 1. QUESTIONS DATA (32 ITEMS) ==================== */
+      const MBTI_Q = [
+        { id: 1, part: "MBTI", axis: "EI", prompt: "시험 기간! 내가 가장 공부가 잘 되는 모드는?", a: { v: "E", t: "친구랑 스터디카페 가서 서로 문제 내주고 설명해 주며 공부하기" }, b: { v: "I", t: "독서실이나 내 방에서 이어폰 끼고 혼자 조용히 집중하기" } },
+        { id: 2, part: "MBTI", axis: "SN", prompt: "새로운 수학·과학 개념을 처음 배울 때 나는?", a: { v: "S", t: "공식과 대표 예제부터 정확히 익히고 문제 유형을 차근차근 푼다" }, b: { v: "N", t: "'이게 왜 이렇게 되지?' 원리와 전체 그림부터 이해해야 직성이 풀린다" } },
+        { id: 3, part: "MBTI", axis: "TF", prompt: "친구가 '이번 중간고사 완전 망했어 ㅠㅠ' 하며 울상일 때 내 첫 반응은?", a: { v: "T", t: "'어느 과목이? 기말 때 이렇게 올리면 돼!' 해결책부터 같이 찾아준다" }, b: { v: "F", t: "'헐 진짜 속상하겠다... 나도 저번에 그랬어 ㅠㅠ' 마음부터 달래준다" } },
+        { id: 4, part: "MBTI", axis: "JP", prompt: "시험 D-14, 나의 스터디 플래너 상태는?", a: { v: "J", t: "날짜별 과목·페이지 분량까지 쫙 세워두고 체크표시 지울 때 쾌감!" }, b: { v: "P", t: "계획표는 세우다 포기... 그날 컨디션과 끌리는 과목부터 몰입한다" } },
+        { id: 5, part: "MBTI", axis: "EI", prompt: "수업 시간에 선생님이 '이거 발표해 볼 사람?' 하셨을 때", a: { v: "E", t: "생각나면 바로 손 들고 말하면서 머릿속을 정리하는 편이다" }, b: { v: "I", t: "머릿속으로 완벽히 정리된 게 아니면 조용히 눈을 피한다" } },
+        { id: 6, part: "MBTI", axis: "SN", prompt: "수행평가나 세특(탐구 보고서) 주제를 정할 때 나는?", a: { v: "S", t: "자료가 풍부하고 교과서와 딱 연결되는 확실한 주제가 편하다" }, b: { v: "N", t: "남들이 안 해본 신선하고 독특한 아이디어로 시선을 끌고 싶다" } },
+        { id: 7, part: "MBTI", axis: "TF", prompt: "학과나 진로를 고를 때 내 마음속 1순위 기준은?", a: { v: "T", t: "취업률, 연봉, 미래 전망, 내 적성과 현실적인 경쟁력!" }, b: { v: "F", t: "내가 진짜 좋아하고 설레는 일, 사람들에게 도움이 되는 의미 있는 일!" } },
+        { id: 8, part: "MBTI", axis: "JP", prompt: "수행평가 제출 마감이 일주일 남았다!", a: { v: "J", t: "최소 2~3일 전엔 끝내놔야 마음이 편하다. 마감 당일 제출은 공포!" }, b: { v: "P", t: "마감 전날 밤에 초인적인 집중력이 터진다. 벼락치기가 오히려 잘 써짐" } },
+        { id: 9, part: "MBTI", axis: "EI", prompt: "학교 끝나고 학원 가기 전 쉬는 시간, 내 배터리 충전법은?", a: { v: "E", t: "친구들이랑 떡볶이 먹으면서 폭풍 수다 떨면 스트레스 싹 풀림" }, b: { v: "I", t: "아무 말 안 하고 혼자 멍 때리거나 음악 들으면서 쉬어야 충전됨" } },
+        { id: 10, part: "MBTI", axis: "SN", prompt: "국어 비문학이나 영어 긴 지문을 읽을 때 나의 스타일은?", a: { v: "S", t: "문장 하나하나 꼼꼼히 근거를 표시하며 정확하게 읽어나간다" }, b: { v: "N", t: "글의 흐름과 주제를 빠르게 훑으며 행간의 숨은 의도를 파악한다" } },
+        { id: 11, part: "MBTI", axis: "TF", prompt: "선생님이나 부모님께 공부 피드백을 들을 때 나는?", a: { v: "T", t: "돌려 말하지 말고 내가 뭘 잘못했고 어떻게 고쳐야 하는지 딱 짚어주면 좋다" }, b: { v: "F", t: "'열심히 했네, 고생했어' 따뜻한 응원이 먼저 있어야 다음에도 힘이 난다" } },
+        { id: 12, part: "MBTI", axis: "JP", prompt: "겨울방학이 시작됐다! 나의 방학 루틴은?", a: { v: "J", t: "기상 시간·인강·숙제 루틴이 딱 잡혀 있어야 하루가 알차다" }, b: { v: "P", t: "고정 시간표는 답답해! 큰 목표만 정해두고 유동적으로 움직인다" } }
+      ];
+
+      const DISC_Q = [
+        { id: 13, part: "DISC", prompt: "조별과제(모둠 수행평가) 첫 모임! 내가 자연스럽게 맡는 포지션은?", opts: [
+          { v: "D", t: "답답한 건 못 참아! 내가 조장 맡고 역할 분배랑 마감 딱 정한다" },
+          { v: "I", t: "어색한 분위기 풀기 담당! 아이디어 팡팡 던지고 발표까지 맡는다" },
+          { v: "S", t: "다들 의견 잘 들어주고, 아무도 안 하려는 자료 정리·보조를 묵묵히 챙긴다" },
+          { v: "C", t: "오타·출처·채점 기준표 꼼꼼히 체크해서 감점 0점짜리 완성본을 만든다" }
+        ] },
+        { id: 14, part: "DISC", prompt: "어려운 킬러 문제(수학/과학)를 만났을 때 나의 반응은?", opts: [
+          { v: "D", t: "'이걸 못 풀어?' 승부욕 발동! 내가 끝까지 뚫어낼 때까지 붙잡는다" },
+          { v: "I", t: "'오 이거 재밌겠는데?' 여러 가지 기발한 풀이법을 이것저것 시도해 본다" },
+          { v: "S", t: "당황하지 않고 배운 개념을 차근차근 되짚어 보거나 선생님께 질문한다" },
+          { v: "C", t: "조건을 하나하나 분석하고 논리적 허점이 없는지 체계적으로 파고든다" }
+        ] },
+        { id: 15, part: "DISC", prompt: "모의고사 점수가 목표보다 확 떨어졌을 때 나는?", opts: [
+          { v: "D", t: "짜증나지만 바로 '다음 시험에 무조건 복수한다' 목표 점수 다시 찍는다" },
+          { v: "I", t: "일단 친구랑 맛있는 거 먹고 기분 전환한 뒤 '다음엔 잘 보겠지!' 툴툴 턴다" },
+          { v: "S", t: "속으로 꽤 오래 신경 쓰이지만, 매일 하던 공부 루틴을 묵묵히 이어간다" },
+          { v: "C", t: "오답 원인을 유형별로 엑셀·노트에 싹 분석해서 실수 재발을 원천 차단한다" }
+        ] },
+        { id: 16, part: "DISC", prompt: "내가 가장 공부 의욕이 200% 폭발하는 순간은?", opts: [
+          { v: "D", t: "등수·등급이 확 오르거나, 라이벌을 이기고 확실한 1등을 찍었을 때" },
+          { v: "I", t: "선생님·친구들에게 '너 진짜 똑똑하다! 대박!' 칭찬과 인정을 받았을 때" },
+          { v: "S", t: "불안함 없이 내 페이스대로 계획한 진도를 안정적으로 끝마쳤을 때" },
+          { v: "C", t: "복잡한 원리가 완벽하게 이해되고 오답노트가 빈틈없이 정리됐을 때" }
+        ] },
+        { id: 17, part: "DISC", prompt: "수업이나 인강을 들을 때 가장 선호하는 선생님 스타일은?", opts: [
+          { v: "D", t: "군더더기 ZERO! 핵심과 시험에 나오는 포인트만 빠르게 꽂아주는 쌤" },
+          { v: "I", t: "재밌는 썰과 드립이 넘쳐서 시간 가는 줄 모르고 빠져드는 유쾌한 쌤" },
+          { v: "S", t: "목소리가 따뜻하고 이해될 때까지 친절하게 반복 설명해 주는 다정한 쌤" },
+          { v: "C", t: "판서가 예술이고 논리 구조가 빈틈없이 완벽하게 정리된 체계적인 쌤" }
+        ] },
+        { id: 18, part: "DISC", prompt: "학교 동아리나 학생회 활동을 한다면 내가 끌리는 역할은?", opts: [
+          { v: "D", t: "부장/회장! 방향을 결정하고 큰 프로젝트나 대회를 주도하고 싶다" },
+          { v: "I", t: "홍보·기획 담당! 축제 부스나 SNS 콘텐츠로 인기 폭발 만들고 싶다" },
+          { v: "S", t: "총무·멘토 담당! 부원들 사이를 부드럽게 잇고 뒤에서 든든히 돕고 싶다" },
+          { v: "C", t: "학술·편집 담당! 깊이 있는 탐구 보고서나 실험·데이터 분석을 맡고 싶다" }
+        ] },
+        { id: 19, part: "DISC", prompt: "공부하다가 갑자기 슬럼프가 찾아왔을 때 나의 특징은?", opts: [
+          { v: "D", t: "성과가 바로 안 보이면 답답해져서 예민해지고 포기하고 싶어진다" },
+          { v: "I", t: "혼자 똑같은 공부만 반복하면 지루해서 자꾸 딴짓·유튜브로 새버린다" },
+          { v: "S", t: "갑자기 시험 범위나 환경이 크게 바뀌면 멘붕이 와서 페이스를 잃는다" },
+          { v: "C", t: "완벽하게 못 할 것 같으면 아예 시작을 미루고 걱정이 꼬리를 문다" }
+        ] },
+        { id: 20, part: "DISC", prompt: "10년 뒤 대학을 졸업한 내가 꿈꾸는 멋진 어른의 모습은?", opts: [
+          { v: "D", t: "내 분야의 정점에 서서 조직이나 회사를 이끄는 강력한 리더·CEO" },
+          { v: "I", t: "사람들에게 영감과 즐거움을 주며 영향력을 펼치는 크리에이터·인플루언서·기획자" },
+          { v: "S", t: "전문성을 바탕으로 사람들을 돕고 신뢰받는 따뜻한 전문가·의료인·교육자" },
+          { v: "C", t: "누구도 대체할 수 없는 깊이 있는 실력을 가진 연구원·엔지니어·전문직" }
+        ] }
+      ];
+
+      const HEXACO_Q = [
+        { id: 21, part: "HEXACO", factor: "H", prompt: "아무도 안 보더라도 편법이나 컨닝, 출처 베끼기 없이 정정당당하게 실력으로 승부하고 싶다." },
+        { id: 22, part: "HEXACO", factor: "H", prompt: "내 성적이나 스펙을 과장해서 자랑하기보다, 묵묵히 진심으로 쌓은 실력이 더 멋지다." },
+        { id: 23, part: "HEXACO", factor: "E", prompt: "큰 시험이나 발표를 앞두고 있으면 긴장이 많이 되고 '혹시 실수하면 어쩌지?' 걱정이 커진다." },
+        { id: 24, part: "HEXACO", factor: "E", prompt: "주변 친구나 가족의 기분 변화에 민감한 편이고, 힘든 이야기를 들으면 내 일처럼 마음이 쓰인다." },
+        { id: 25, part: "HEXACO", factor: "X", prompt: "새로운 반이나 학원에 가도 금방 친구를 사귀고, 활발하게 어울리는 편이다." },
+        { id: 26, part: "HEXACO", factor: "X", prompt: "여러 사람 앞에서 내 의견을 발표하거나 리더 역할을 맡아도 크게 위축되지 않는다." },
+        { id: 27, part: "HEXACO", factor: "A", prompt: "조별과제에서 의견이 부딪혀도 화를 내기보다 상대방 입장을 이해하고 부드럽게 조율한다." },
+        { id: 28, part: "HEXACO", factor: "A", prompt: "누가 나에게 사소한 실수를 하더라도 금방 용서하고 좋게 넘기는 편이다." },
+        { id: 29, part: "HEXACO", factor: "C", prompt: "하기 싫은 숙제나 암기 과목도 '해야 할 일'이라면 끝까지 미루지 않고 해내는 편이다." },
+        { id: 30, part: "HEXACO", factor: "C", prompt: "내 필기 노트, 오답노트, 책상 정리 등 디테일과 마감 관리를 꼼꼼하게 챙긴다." },
+        { id: 31, part: "HEXACO", factor: "O", prompt: "교과서 내용 외에도 과학·역사·철학·AI·예술 등 새로운 지식을 찾아보는 게 재밌다." },
+        { id: 32, part: "HEXACO", factor: "O", prompt: "남들이 다 하는 평범한 방식보다 나만의 창의적인 아이디어나 새로운 관점을 시도해 보고 싶다." }
+      ];
+
+      const ALL_Q = [...MBTI_Q, ...DISC_Q, ...HEXACO_Q];
+
+      /* ==================== 2. PERSONAS, INTEREST BLENDING & DISC ==================== */
+      const PERSONAS = {
+        INTJ: { nick: "전략 설계 마스터", sub: "최소 시간 최대 효율! 판을 읽는 냉철한 공부 전략가", color: "#312e81", accent: "#6366f1", quote: "무작정 오래 앉아있는 건 비효율. 출제 원리부터 뚫고 들어간다.", majors: ["컴퓨터공학·AI", "반도체·전자공학", "의예과·치의예과", "경제학·금융공학", "항공우주공학"], subjects: ["미적분Ⅱ", "기하", "역학과 에너지", "인공지능 수학", "경제"], studyStyle: "단순 반복 암기보다 '구조화·원리 이해'에 강합니다. 백지 복습법과 기출문제 출제 패턴 분석으로 최상위권 도약 속도가 가장 빠릅니다.", danger: "내 방식만 고집하다 학교 선생님이 강조한 내신 지엽적 출제 포인트를 놓치는 것!", env: "조용한 1인 독서실 + 고난도 심화 인강 조합", routine: "오전/방과후 핵심 개념 구조화(40분) → 고난도 기출 타임어택(60분) → 백지 오답 원인 분석(20분)" },
+        INTP: { nick: "호기심 폭주 천재 연구원", sub: "원리가 뚫리는 순간 1등급 직행! 깊은 탐구 두뇌", color: "#1e293b", accent: "#38bdf8", quote: "왜 이 공식이 나왔는지 이해만 되면, 응용 문제는 게임이지.", majors: ["소프트웨어·AI", "물리학·수학과", "기계·로봇공학", "약학·생명과학", "데이터사이언스"], subjects: ["미적분Ⅱ", "기하", "전자기와 양자", "물질과 에너지", "정보과학"], studyStyle: "수능 킬러문항·심화 세특 탐구에서 압도적 재능을 보입니다. 관심 없는 과목의 단순 암기만 '최소 루틴'으로 방어하면 폭발합니다.", danger: "완벽한 계획만 머릿속으로 짜다가 정작 문제풀이 실행을 미루는 것!", env: "자유로운 독학 + 개념 원리 중심 인강", routine: "약점 암기과목 25분 선제 방어 → 수학/탐구 킬러 원리 몰입(70분) → 오늘 배운 핵심 3줄 요약(10분)" },
+        ENTJ: { nick: "목표 직진 1등급 불도저", sub: "목표 대학 찍으면 끝까지 돌파하는 카리스마 리더", color: "#1e3a8a", accent: "#3b82f6", quote: "목표는 높을수록 재밌다. 계획대로 밀어붙여서 결과로 증명한다.", majors: ["경영학·글로벌리더", "의예과·한의예과", "산업공학", "법학·행정·정치외교", "기술창업·벤처"], subjects: ["미적분Ⅱ", "확률과 통계", "경제", "정치", "사회문제 탐구"], studyStyle: "경쟁심과 목표 의식이 최고의 연료입니다. 주간 목표 점수·등급을 수치로 걸고 타임어택 문제풀이를 돌릴 때 성적이 수직 상승합니다.", danger: "결과가 바로 안 나오면 조급해져서 기초 개념 다지기를 건너뛰는 것!", env: "긴장감 있는 관리형 독서실 · 상위권 경쟁 학원", routine: "주간 목표 점수 체크(5분) → 실전 모의고사/기출 타임어택(80분) → 오답 유형별 정복 리스트 작성(25분)" },
+        ENTP: { nick: "틀을 깨는 아이디어 승부사", sub: "토론·면접·창의 세특 최강자! 번뜩이는 순발력", color: "#7c2d12", accent: "#f97316", quote: "뻔한 공부법은 노잼! 남들 못 푸는 문제 기발하게 풀 때가 제일 짜릿해.", majors: ["자유전공학부", "미디어·광고홍보", "인공지능·창업", "정치외교·법학", "산업디자인"], subjects: ["확률과 통계", "사회문제 탐구", "법과 사회", "인공지능 기초", "융합과학 탐구"], studyStyle: "제시문 면접, 논술, 창의적 세특 탐구에서 빛납니다. 25분 집중 + 5분 휴식(뽀모도로)으로 지루함을 깨고 과목을 번갈아 공부하세요.", danger: "여기저기 흥미로운 것만 건드리다 정작 시험 범위 완독을 못 끝내는 것!", env: "개방형 스터디카페 + 토론·질문 가능한 수업", routine: "뽀모도로 25분×3세트(과목 교차 전환) → 친구·AI에게 개념 설명하며 검증(15분) → 시험 범위 체크리스트 마감(10분)" },
+        INFJ: { nick: "통찰력 만렙 조용한 전략가", sub: "깊은 사고와 단단한 신념으로 서사를 만드는 세특 장인", color: "#4c1d95", accent: "#8b5cf6", quote: "내가 왜 이 공부를 하는지 의미를 찾으면 누구보다 깊게 파고든다.", majors: ["심리학·뇌과학", "의예과·간호학", "교육학·국어교육", "사회학·국제학", "콘텐츠기획"], subjects: ["세포와 물질대사", "윤리와 사상", "사회문제 탐구", "문학과 매체", "심리학"], studyStyle: "스토리텔링이 살아있는 학생부종합전형(세특)에 매우 강합니다. 조용한 환경에서 개념을 내 언어로 요약·노트 정리할 때 기억력이 극대화됩니다.", danger: "스스로 기준이 너무 높아 '완벽히 못 할 바엔...' 하며 번아웃에 빠지는 것!", env: "아늑한 내 방 책상 · 소규모 심화 멘토링", routine: "조용한 개념 정독 & 내 언어 노트 요약(50분) → 대표 기출 적용(40분) → 하루 성취 1가지 스스로 칭찬(10분)" },
+        INFP: { nick: "감각 폭발 스토리텔러", sub: "꽂히면 밤새서 대작 완성! 감성과 몰입의 소유자", color: "#9d174d", accent: "#f472b6", quote: "억지로 시키면 방전되지만, 내가 진심으로 꽂힌 분야에선 천재가 된다.", majors: ["문예창작·미디어", "시각·UX디자인", "심리·상담학", "수의예과·생명환경", "외국어·통번역"], subjects: ["문학", "영어 독해와 작문", "윤리와 사상", "생물의 유전", "미술·미디어"], studyStyle: "강압적 통제보다 '나의 꿈과 연결된 동기부여'가 핵심입니다. 좋아하는 과목으로 공부 시동을 걸고, 약한 과목은 하루 30분 미니 미션으로 쪼개세요.", danger: "기분이 안 좋거나 시험을 한 번 못 보면 자존감이 확 떨어져 공부를 놓는 것!", env: "감성 조명·좋아하는 BGM이 있는 나만의 아지트", routine: "좋아하는 과목 20분 워밍업 → 약점 과목 미니 미션(30분) → 시각화/스토리 암기 복습(30분)" },
+        ENFJ: { nick: "팀을 이끄는 따뜻한 리더", sub: "발표·면접·학생회 만능! 사람과 함께 성장하는 인재", color: "#0f766e", accent: "#14b8a6", quote: "혼자 잘하는 것보다 같이 성장할 때 내 에너지가 200% 터진다!", majors: ["교육학·사범대", "의예과·간호·보건", "미디어커뮤니케이션", "경영·인사조직", "국제관계학"], subjects: ["정치", "사회와 문화", "세포와 물질대사", "화법과 언어", "세계시민과 지리"], studyStyle: "친구에게 배운 내용을 직접 설명해 주는 '하브루타(가르치기) 공부법'이 최강입니다. 학종 면접과 협업 활동에서 압도적 평가를 받습니다.", danger: "친구 고민 들어주고 동아리 챙기느라 정작 내 자습 시간을 다 뺏기는 것!", env: "스터디 그룹 · 피드백이 따뜻한 멘토링 학원", routine: "혼자 개념 핵심 정리(45분) → 친구와 서로 퀴즈·설명하기(30분) → 내 자습 보호 타임(45분)" },
+        ENFP: { nick: "무한 에너지 창의 스파크", sub: "어디서나 빛나는 호기심! 융합 인재의 정석", color: "#b45309", accent: "#f59e0b", quote: "세상에 재밌는 게 너무 많아! 융합형 인재가 바로 나지!", majors: ["광고홍보·마케팅", "자유전공학부", "문화콘텐츠·연출", "심리·교육학", "스타트업·경영"], subjects: ["사회문제 탐구", "융합과학 탐구", "영어 회화·작문", "경제", "미디어"], studyStyle: "색깔 펜·마인드맵·시각 자료를 활용한 재미있는 공부가 찰떡입니다. 2028 통합수능·융합 탐구 시대에 다방면 호기심이 큰 무기가 됩니다.", danger: "시험 3일 전까지 딴짓하다 발등에 불 떨어져서 밤새우는 패턴!", env: "적당한 백색소음이 있는 스터디카페 + 짧은 타임어택", routine: "스마트폰 멀리 두기 → 25분 짧은 타임어택×3세트 → 마인드맵·색깔펜 핵심 정리(20분)" },
+        ISTJ: { nick: "오차 제로 인간 플래너", sub: "흔들리지 않는 성실함! 내신 1등급의 정석", color: "#334155", accent: "#64748b", quote: "화려한 요령보다 매일 쌓는 1%의 꾸준함이 결국 최상위권을 만든다.", majors: ["회계·세무·경영", "의예·약학·치의예", "전기·전자·기계공학", "행정·법학", "컴퓨터공학"], subjects: ["대수·미적분Ⅱ", "물질과 에너지", "경제", "법과 사회", "확률과 통계"], studyStyle: "내신 5등급제에서 가장 흔들림 없이 1등급을 방어하는 최강자입니다. 교과서 정독 → 기출 3회독 → 오답노트 루틴이 완벽히 먹힙니다.", danger: "새로운 유형이나 갑자기 바뀐 시험 경향에 당황해 유연성이 떨어지는 것!", env: "규칙적인 독서실 지정석 · 체계적 커리큘럼 학원", routine: "고정 시간 교과서 정독(40분) → 기출 회독 & 정량 문제풀이(60분) → 오답노트 빈틈 점검(20분)" },
+        ISFJ: { nick: "성실 만렙 디테일 수호자", sub: "조용하지만 가장 단단한 내공! 꼼꼼한 완결력", color: "#065f46", accent: "#10b981", quote: "티 안 나도 괜찮아. 매일 내 몫을 성실히 채우면 결과는 배신하지 않아.", majors: ["간호·약학·임상병리", "초등·중등교육", "사회복지·심리학", "식품영양·바이오", "경영지원·행정"], subjects: ["세포와 물질대사", "화학 반응의 세계", "사회와 문화", "윤리와 사상", "확률과 통계"], studyStyle: "필기 정리와 암기·내신 서술형 대비에서 엄청난 강점을 보입니다. 선생님이 강조한 내용을 빠짐없이 챙겨 교과·학종 모두 안정적입니다.", danger: "모르는 게 있어도 질문하기 망설이고 혼자 끙끙대다 시간을 버리는 것!", env: "차분하고 익숙한 내 방 책상 · 친절한 1:1 질의응답", routine: "수업 필기 당일 복습(30분) → 서술형·교과서 핵심 문제풀이(50분) → 모르는 문제 질문 리스트 작성(15분)" },
+        ESTJ: { nick: "칼각 실행력 전교권 엔진", sub: "계획 세우면 무조건 끝낸다! 실전 최강 모범생", color: "#1d4ed8", accent: "#60a5fa", quote: "할 일은 미루지 않는다. 오늘 분량 끝내고 당당하게 쉬는 게 프로지!", majors: ["경영·경제학", "의예·치의예과", "건축·토목·산업공학", "경찰대·사관학교·법학", "금융·통계학"], subjects: ["미적분Ⅱ", "확률과 통계", "경제", "정치", "역학과 에너지"], studyStyle: "체크리스트·시간표 기반 학습에서 최고의 효율이 나옵니다. 내신·수능 모두 기출 회독 수를 정량적으로 채워나갈 때 무적입니다.", danger: "효율만 따지다 세특의 창의적 심화 탐구 깊이를 놓치는 것!", env: "규율이 확실한 관리형 스터디카페 · 목표가 뚜렷한 학원", routine: "오늘의 체크리스트 확정(5분) → 국·영·수 정량 문제풀이(90분) → 마감 점검 & 내일 계획 세팅(10분)" },
+        ESFJ: { nick: "분위기·성실 다 잡는 핵인싸", sub: "학교생활 만족도 1위! 협업과 꾸준함의 아이콘", color: "#047857", accent: "#34d399", quote: "선생님·친구들과 잘 지내면서 내신까지 챙기는 게 진짜 능력!", majors: ["초등교육·유아교육", "간호·물리치료·보건", "호텔관광·항공서비스", "홍보·경영학", "사회복지학"], subjects: ["사회와 문화", "화법과 언어", "세포와 물질대사", "윤리와 사상", "생활과 과학"], studyStyle: "학교 수업 참여도와 수행평가 성실도가 최상급이라 내신 관리에 매우 유리합니다. 친구와 함께 진도 인증 스터디를 하면 지치지 않습니다.", danger: "주변 눈치나 친구 관계 고민 때문에 내 공부 리듬이 흔들리는 것!", env: "함께 공부 인증하는 스터디 그룹 · 소통 잘 되는 학원", routine: "수업·수행평가 당일 정리(40분) → 친구와 공부 인증 챌린지(50분) → 암기 과목 소리내어 복습(20분)" },
+        ISTP: { nick: "실전 각성 쿨한 해결사", sub: "시험장에서 더 강해지는 강심장! 원리·실전 최적화", color: "#0f172a", accent: "#38bdf8", quote: "긴 설명은 패스. 핵심 원리 잡고 실전 문제로 바로 부딪힌다.", majors: ["기계·자동차·항공공학", "소프트웨어·보안", "전기·전자공학", "스포츠의학·물리치료", "산업·제품디자인"], subjects: ["미적분Ⅱ", "기하", "역학과 에너지", "전자기와 양자", "정보"], studyStyle: "긴 필기보다 '핵심 개념 20% + 실전 문제풀이 80%'가 훨씬 잘 맞습니다. 시험장 멘탈이 강해 정시(통합수능)와 수리논술에서 반전 역전에 강합니다.", danger: "수행평가나 내신 세부 과제를 귀찮아해서 아깝게 등급을 깎아먹는 것!", env: "간섭 없는 자유 독학 + 실전 모의고사 타임어택", routine: "핵심 개념 15분 압축 스캔 → 실전 문제 바로 부딪히기(70분) → 틀린 문제 풀이 핵심만 1줄 메모(15분)" },
+        ISFP: { nick: "섬세한 감각의 힐링 아티스트", sub: "나만의 속도로 피어나는 실무·감각 천재", color: "#be123c", accent: "#fb7185", quote: "남들과 비교하지 마. 내 페이스대로 즐길 때 진짜 실력이 나오니까.", majors: ["시각·영상·패션디자인", "수의·반려동물·생명", "간호·작업치료", "음악·미디어아트", "조리·푸드테크"], subjects: ["미술·음악 전공", "생물의 유전", "기후변화와 환경생태", "영어 독해", "한국지리"], studyStyle: "경쟁 압박이 심하면 오히려 위축됩니다. 시각적 자료·요약 카드·영상 강의를 활용하고, 하루에 '딱 3가지 필수 미션'만 완수하는 전략이 효과적입니다.", danger: "시험 기간이 다가와도 '내일부터 해야지' 하다가 초반 골든타임을 놓치는 것!", env: "편안한 내 방 · 압박 없는 1:1 맞춤형 코칭", routine: "오늘의 필수 미션 3개만 선정 → 30분 집중+10분 휴식 리듬 → 영상/이미지 요약 카드로 가볍게 복습" },
+        ESTP: { nick: "시험장 아드레날린 승부사", sub: "위기에서 더 빛나는 순발력! 실전·현장 최강자", color: "#c2410c", accent: "#f97316", quote: "책상 앞에서 10시간 멍 때리느니, 3시간 미친 듯이 몰입해서 끝낸다!", majors: ["경영·마케팅·창업", "스포츠과학·재활", "국제통상·무역", "건축·도시공학", "미디어·PD"], subjects: ["확률과 통계", "경제", "금융과 경제생활", "역학과 에너지", "체육·건강"], studyStyle: "단기 집중력과 실전 감각이 탁월합니다. 30분 단위 스톱워치 게임처럼 공부하고, 오답은 바로바로 체크해 넘어가는 빠른 회독이 찰떡입니다.", danger: "단순 암기 과목을 너무 얕보다가 내신에서 치명적인 실수를 하는 것!", env: "활기찬 스터디카페 + 스톱워치 타임어택 학습", routine: "30분 스톱워치 타임어택×3라운드 → 틀린 문제 즉시 재풀이(20분) → 암기 과목 15분 스피드 퀴즈" },
+        ESFP: { nick: "교실 텐션 담당 해피 에너지", sub: "사람을 끌어당기는 매력! 즐기면서 성장하는 표현가", color: "#d97706", accent: "#fbbf24", quote: "공부도 재밌어야 오래 가지! 내 끼와 에너지를 진로로 연결한다!", majors: ["미디어·방송연예·광고", "항공·호텔관광경영", "유아·특수교육", "패션·뷰티·디자인", "스포츠마케팅"], subjects: ["화법과 언어", "여행지리", "사회와 문화", "영어 회화", "예술·창작"], studyStyle: "재미있는 인강, 친구와 퀴즈 내기, 소리 내어 읽는 암기법이 효과적입니다. 수행평가 발표와 실기·면접에서 누구보다 밝은 인상을 남깁니다.", danger: "시험 기간에도 친구 약속과 스마트폰 알림을 못 끊어 집중력이 분산되는 것!", env: "스마트폰 멀리 두기 + 밝고 쾌적한 스터디카페", routine: "재밌는 인강으로 시동(30분) → 친구와 OX 퀴즈·소리내어 암기(30분) → 핵심 기출 20문제 완주(30분)" }
+      };
+
+      const INTEREST_DATA = {
+        none: { label: "미정 (성향 맞춤 추천)", majors: [], subjects: [], seteuk: [
+          "교과서 속 개념이 실제 최신 AI·사회 문제 해결에 어떻게 쓰이는지 비교 분석 보고서",
+          "나의 성향 강점을 살린 융합 주제: 일상 속 데이터(통계)로 학교·지역사회 문제 해결 아이디어 제안"
+        ] },
+        med: { label: "의약학·생명·보건 계열", majors: ["의예과·치의예과", "약학과", "생명과학·바이오", "간호·보건학"], subjects: ["세포와 물질대사", "생물의 유전", "화학 반응의 세계", "미적분Ⅱ"], seteuk: [
+          "[생명·화학 융합] 항생제 내성균 발생 원리와 AI 신약 후보물질 탐색 사례 탐구",
+          "[보건·사회 융합] 고령화 사회 만성질환 관리 데이터 분석 및 환자 친화적 의료 소통 방안"
+        ] },
+        eng: { label: "공학·AI·반도체·SW 계열", majors: ["컴퓨터공학·AI", "반도체·전자공학", "기계·로봇공학", "데이터사이언스"], subjects: ["미적분Ⅱ", "기하", "역학과 에너지", "인공지능 수학"], seteuk: [
+          "[수학·정보 융합] 행렬과 미분을 활용한 AI 추천 알고리즘 원리 및 편향성 개선 탐구",
+          "[물리·공학 융합] 차세대 저전력 반도체 소자 구조와 에너지 효율 최적화 원리 비교"
+        ] },
+        biz: { label: "경영·경제·금융·법정 계열", majors: ["경영학·글로벌리더", "경제·금융공학", "법학·행정·정치외교", "통계·산업공학"], subjects: ["확률과 통계", "경제", "정치", "법과 사회"], seteuk: [
+          "[경제·통계 융합] 금리 변동이 청년층 소비 패턴과 플랫폼 기업 수익 구조에 미치는 영향 분석",
+          "[법·사회 융합] 생성형 AI 저작권 분쟁 판례 비교 및 합리적 규제 가이드라인 제안"
+        ] },
+        hum: { label: "인문·교육·심리·미디어 계열", majors: ["심리학·뇌과학", "미디어커뮤니케이션", "교육학·사범대", "국제관계·사회학"], subjects: ["사회문제 탐구", "윤리와 사상", "화법과 언어", "문학과 매체"], seteuk: [
+          "[심리·미디어 융합] 숏폼 알고리즘이 청소년의 주의집중력과 자기효능감에 미치는 영향 탐구",
+          "[교육·사회 융합] AI 튜터 시대, 인간 교사와 학생 간 정서적 상호작용의 가치 분석"
+        ] },
+        art: { label: "예체능·디자인·창업/크리에이터", majors: ["시각·UX디자인", "문화콘텐츠·영상연출", "기술창업·마케팅", "스포츠과학·재활"], subjects: ["미술·미디어", "사회와 문화", "경제", "영어 회화·작문"], seteuk: [
+          "[디자인·심리 융합] 모바일 앱 UX/UI 색채와 레이아웃이 사용자 몰입도에 미치는 영향 분석",
+          "[창업·콘텐츠 융합] Z세대 타깃 친환경 로컬 브랜드 기획 및 SNS 바이럴 스토리텔링 전략"
+        ] }
+      };
+
+      const DISC_INFO = {
+        D: { name: "돌파형 (승부사)", color: "#1e3a8a", desc: "목표 점수와 등급이 분명할 때 폭발적으로 치고 나가는 타입! 경쟁과 도전을 즐길수록 성적이 오릅니다." },
+        I: { name: "활력형 (아이디어)", color: "#d97706", desc: "재미와 칭찬, 소통이 공부의 연료! 지루한 반복을 게임·퀴즈·발표로 바꾸면 집중력이 2배로 뜁니다." },
+        S: { name: "안정형 (꾸준함)", color: "#0f766e", desc: "흔들림 없는 루틴과 성실함이 최대 무기! 급격한 벼락치기보다 매일 일정량을 쌓는 내신·장기전에 강합니다." },
+        C: { name: "분석형 (완벽주의)", color: "#881337", desc: "정확한 개념 이해와 오차 없는 풀이가 강점! 채점 기준과 논리 구조를 파악하면 최상위권 킬러문항도 뚫어냅니다." }
+      };
+
+      /* ==================== 3. SVG AVATAR GENERATOR ==================== */
+      function getAvatarSvg(mbti, color, accent) {
+        const group = mbti.slice(1, 3); // NT, NF, ST, SF
+        let icon = "";
+        if (group === "NT") {
+          icon = `<polygon points="80,22 92,46 118,50 99,68 104,94 80,82 56,94 61,68 42,50 68,46" fill="${accent}" opacity="0.22"/><path d="M56 76 L72 60 L84 72 L106 48" fill="none" stroke="${accent}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`;
+        } else if (group === "NF") {
+          icon = `<circle cx="80" cy="64" r="34" fill="${accent}" opacity="0.2"/><path d="M80 42 C72 32 54 36 54 52 C54 68 80 84 80 84 C80 84 106 68 106 52 C106 36 88 32 80 42 Z" fill="${accent}" opacity="0.88"/>`;
+        } else if (mbti[3] === "J") {
+          icon = `<rect x="48" y="34" width="64" height="64" rx="14" fill="${accent}" opacity="0.22"/><path d="M62 66 L74 78 L98 52" fill="none" stroke="${accent}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`;
+        } else {
+          icon = `<circle cx="80" cy="64" r="34" fill="${accent}" opacity="0.2"/><polygon points="84,34 62,68 78,68 74,94 98,60 82,60" fill="${accent}"/>`;
+        }
+        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="100%" height="100%">
+          <circle cx="80" cy="80" r="74" fill="#ffffff"/>
+          <circle cx="80" cy="80" r="68" fill="${color}" opacity="0.1"/>
+          ${icon}
+          <rect x="34" y="104" width="92" height="30" rx="15" fill="${color}"/>
+          <text x="80" y="124" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-weight="900" font-size="18">${mbti}</text>
+        </svg>`;
+      }
+
+      /* ==================== 4. APP STATE & HELPERS ==================== */
+      const state = {
+        name: "",
+        grade: "high1",
+        tier: "top2",
+        interest: "none",
+        idx: 0,
+        answers: new Array(ALL_Q.length).fill(null),
+        result: null
+      };
+      let autoTimer = null;
+      let lastPngUrl = "";
+
+      function $(id) { return document.getElementById(id); }
+
+      function showToast(msg) {
+        const t = $("toast");
+        if (!t) return;
+        t.textContent = msg;
+        t.classList.add("show");
+        clearTimeout(t._tm);
+        t._tm = setTimeout(() => t.classList.remove("show"), 2600);
+      }
+
+      function copyText(txt, okMsg) {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = txt;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.top = "-9999px";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          const ok = document.execCommand("copy");
+          document.body.removeChild(ta);
+          if (ok) {
+            showToast(okMsg);
+            return;
+          }
+        } catch (e) {}
+
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(txt)
+            .then(() => showToast(okMsg))
+            .catch(() => showToast("자동 복사가 제한된 환경입니다. 텍스트 박스를 길게 눌러 복사해 주세요."));
+        } else {
+          showToast("자동 복사가 제한된 환경입니다. 텍스트 박스를 길게 눌러 복사해 주세요.");
+        }
+      }
+
+      function showView(id) {
+        ["viewLanding", "viewQuiz", "viewResult"].forEach(v => {
+          const el = $(v);
+          if (el) el.classList.toggle("hidden", v !== id);
+        });
+        try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (e) { window.scrollTo(0, 0); }
+      }
+
+      function goHome() {
+        clearTimeout(autoTimer);
+        showView("viewLanding");
+      }
+
+      /* ==================== 5. QUIZ FLOW ==================== */
+      function readInputs() {
+        state.name = $("inpName").value.trim();
+        state.grade = $("selGrade").value;
+        state.tier = $("selTier").value;
+        state.interest = $("selInterest").value;
+      }
+
+      function startTest() {
+        clearTimeout(autoTimer);
+        readInputs();
+        state.idx = 0;
+        state.answers = new Array(ALL_Q.length).fill(null);
+        renderQuestion();
+        showView("viewQuiz");
+      }
+
+      function runSamplePreview() {
+        clearTimeout(autoTimer);
+        readInputs();
+        if (!state.name) state.name = "샘플 학생";
+        // Realistic sample answers (ENTJ / D-C / high C & O)
+        state.answers = [
+          "E", "N", "T", "J", "E", "N", "T", "J", "I", "N", "T", "J",
+          "D", "D", "C", "D", "D", "D", "C", "D",
+          5, 4, 3, 3, 4, 5, 4, 3, 5, 4, 5, 4
+        ];
+        computeResult();
+        showToast("⚡ 샘플 결과 미리보기 화면입니다!");
+      }
+
+      function renderQuestion() {
+        const q = ALL_Q[state.idx];
+        const total = ALL_Q.length;
+        const done = state.answers.filter(v => v !== null).length;
+
+        $("progText").textContent = `${state.idx + 1} / ${total}`;
+        $("remainText").textContent = `${total - done}문항 남음`;
+        $("progFill").style.width = `${Math.round(((state.idx + 1) / total) * 100)}%`;
+
+        const pIdx = state.idx < 12 ? 1 : (state.idx < 20 ? 2 : 3);
+        [1, 2, 3].forEach(n => {
+          const el = $(`tab${n}`);
+          el.className = "part-tab" + (n === pIdx ? " active" : (n < pIdx ? " done" : ""));
+        });
+
+        const badgeMap = {
+          MBTI: "Part 1 · MBTI 학습 두뇌 체크",
+          DISC: "Part 2 · DISC 학교 행동 체크",
+          HEXACO: "Part 3 · HEXACO 성실·탐구·멘탈 체크"
+        };
+        $("qBadge").textContent = `Q${state.idx + 1} · ${badgeMap[q.part]}`;
+        $("qPrompt").textContent = q.prompt;
+
+        const cur = state.answers[state.idx];
+        const body = $("qBody");
+        body.innerHTML = "";
+
+        if (q.part === "MBTI") {
+          const list = document.createElement("div");
+          list.className = "opt-list";
+          [
+            { tag: "A", v: q.a.v, t: q.a.t },
+            { tag: "B", v: q.b.v, t: q.b.t }
+          ].forEach(item => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "opt-btn" + (cur === item.v ? " selected" : "");
+            btn.innerHTML = `<span class="opt-tag">${item.tag}</span><span class="opt-text">${item.t}</span>`;
+            btn.addEventListener("click", () => pickAnswer(item.v));
+            list.appendChild(btn);
+          });
+          body.appendChild(list);
+        } else if (q.part === "DISC") {
+          const list = document.createElement("div");
+          list.className = "opt-list";
+          q.opts.forEach((o, i) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "opt-btn" + (cur === o.v ? " selected" : "");
+            btn.innerHTML = `<span class="opt-tag">${i + 1}</span><span class="opt-text">${o.t}</span>`;
+            btn.addEventListener("click", () => pickAnswer(o.v));
+            list.appendChild(btn);
+          });
+          body.appendChild(list);
+        } else {
+          const wrap = document.createElement("div");
+          wrap.className = "likert-wrap";
+          const labels = ["전혀 아니다", "아닌 편", "보통", "그런 편", "완전 그렇다"];
+          [1, 2, 3, 4, 5].forEach((num, i) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "likert-btn" + (cur === num ? " selected" : "");
+            btn.innerHTML = `<span class="likert-num">${num}</span><span class="likert-lbl">${labels[i]}</span>`;
+            btn.addEventListener("click", () => pickAnswer(num));
+            wrap.appendChild(btn);
+          });
+          body.appendChild(wrap);
+        }
+
+        $("btnPrev").disabled = state.idx === 0;
+        $("btnNext").textContent = state.idx === total - 1 ? "결과 리포트 보기 ✓" : "다음 →";
+      }
+
+      function pickAnswer(val) {
+        clearTimeout(autoTimer);
+        state.answers[state.idx] = val;
+        renderQuestion();
+        autoTimer = setTimeout(() => {
+          if (state.idx < ALL_Q.length - 1) {
+            state.idx++;
+            renderQuestion();
+          } else {
+            computeResult();
+          }
+        }, 180);
+      }
+
+      /* ==================== 6. SCORING & RESULT LOGIC ==================== */
+      function computeResult() {
+        const empty = state.answers.findIndex(v => v === null);
+        if (empty !== -1) {
+          state.idx = empty;
+          renderQuestion();
+          showToast(`${empty + 1}번 문항을 아직 선택하지 않았습니다.`);
+          return;
+        }
+
+        // 1. MBTI (3 Qs per axis -> zero ties)
+        const mc = { E: 0, I: 0, S: 0, N: 0, T: 0, F: 0, J: 0, P: 0 };
+        for (let i = 0; i < 12; i++) mc[state.answers[i]]++;
+        const mbti =
+          (mc.E > mc.I ? "E" : "I") +
+          (mc.S > mc.N ? "S" : "N") +
+          (mc.T > mc.F ? "T" : "F") +
+          (mc.J > mc.P ? "J" : "P");
+
+        // 2. DISC (8 Qs + MBTI affinity tie-breaker)
+        const dc = { D: 0, I: 0, S: 0, C: 0 };
+        for (let i = 12; i < 20; i++) dc[state.answers[i]]++;
+        const discOrder = ["D", "I", "S", "C"].sort((a, b) => {
+          if (dc[b] !== dc[a]) return dc[b] - dc[a];
+          const aff = (k) =>
+            (k === "D" && mbti[0] === "E" && mbti[2] === "T") ||
+            (k === "I" && mbti[0] === "E" && mbti[2] === "F") ||
+            (k === "S" && mbti[0] === "I" && mbti[2] === "F") ||
+            (k === "C" && mbti[0] === "I" && mbti[2] === "T") ? 1 : 0;
+          return aff(b) - aff(a);
+        });
+        const discMain = discOrder[0];
+        const discSub = discOrder[1];
+
+        // 3. HEXACO (2 Qs per factor, 1~5 -> 20~100)
+        const hc = { H: 0, E: 0, X: 0, A: 0, C: 0, O: 0 };
+        for (let i = 20; i < 32; i++) hc[ALL_Q[i].factor] += Number(state.answers[i]);
+        const hex = {};
+        Object.keys(hc).forEach(k => { hex[k] = Math.round((hc[k] / 10) * 100); });
+
+        // 4. Admission Track Suitability (%)
+        const hakjong = Math.min(98, Math.max(45, Math.round(hex.O * 0.4 + hex.C * 0.25 + hex.X * 0.2 + (mbti[1] === "N" ? 12 : 5))));
+        const gyogwa = Math.min(98, Math.max(45, Math.round(hex.C * 0.55 + (mbti[3] === "J" ? 25 : 8) + (discMain === "S" || discMain === "C" ? 15 : 6))));
+        const jungsi = Math.min(98, Math.max(45, Math.round((100 - hex.E * 0.35) * 0.35 + hex.C * 0.3 + (mbti[2] === "T" ? 20 : 8) + (discMain === "D" || discMain === "C" ? 14 : 6))));
+        const nonsul = Math.min(98, Math.max(40, Math.round(hex.O * 0.4 + (mbti[1] === "N" ? 22 : 10) + (mbti[2] === "T" ? 18 : 10) + hex.C * 0.12)));
+
+        // 5. Dynamic Majors & Subjects (MBTI + Selected Interest)
+        const p = PERSONAS[mbti];
+        const intr = INTEREST_DATA[state.interest] || INTEREST_DATA.none;
+        const blendedMajors = Array.from(new Set([...intr.majors.slice(0, 3), ...p.majors])).slice(0, 5);
+        const blendedSubjects = Array.from(new Set([...intr.subjects.slice(0, 3), ...p.subjects])).slice(0, 5);
+
+        state.result = {
+          mbti, mc, discMain, discSub, dc, hex,
+          tracks: { hakjong, gyogwa, jungsi, nonsul },
+          blendedMajors, blendedSubjects,
+          seteuk: intr.seteuk,
+          interestLabel: intr.label
+        };
+
+        renderResult();
+        showView("viewResult");
+      }
+
+      function getUnivSpectrum(tier, hex, mbti, discMain, tracks) {
+        const potentialBoost = (hex.C >= 80 || hex.O >= 80);
+        const bestTrack = Object.entries(tracks).sort((a, b) => b[1] - a[1])[0][0];
+        const trackName = {
+          hakjong: "학생부종합(세특·면접)",
+          gyogwa: "학생부교과(내신 5등급제)",
+          jungsi: "정시(통합수능 집중)",
+          nonsul: "논술·심화탐구"
+        }[bestTrack];
+
+        if (tier === "top1") {
+          return [
+            { cls: "dream", tag: "🔥 최상위 드림 라인 (추정)", title: "의·치·한·약·수 / 서울대 / KAIST·POSTECH", desc: `내신 1등급(상위 10%) 안에서도 세특·심화역량이 변별력! ${trackName}과 진로선택 심화과목으로 최정상을 노릴 구간입니다.` },
+            { cls: "fit", tag: "🎯 핵심 적정 라인 (추정)", title: "연세대·고려대 / 4대 과기원 / 성균관대·한양대", desc: "5등급제 1등급 유지 + 통합수능 1~2등급 조합 시 가장 안정적으로 합격권에 드는 핵심 목표 구간입니다." },
+            { cls: "safe", tag: "🛡️ 든든한 안전·지역거점", title: "서강대·중앙대·경희대 / 부산대·경북대 최상위 학과", desc: "수시 카드 배분 시 안정 지원 및 장학금·계약학과(반도체·AI 등)까지 전략적으로 챙길 수 있습니다." }
+          ];
+        } else if (tier === "top2") {
+          return [
+            { cls: "dream", tag: "🚀 점프업 드림 라인 (추정)", title: potentialBoost ? "연·고대 / 성균관대·한양대 / 4대 과기원" : "서강대·성균관대·한양대·중앙대", desc: `성실성(${hex.C}점)·탐구력(${hex.O}점) 강점을 살려 ${trackName}으로 1단계 도약 시 충분히 도전 가능한 상향 목표!` },
+            { cls: "fit", tag: "🎯 핵심 적정 라인 (추정)", title: "경희대·한국외대·시립대·건국대·동국대 / 부산대·경북대 주력학과", desc: "내신 2등급대(상위 34%)에서 세특 완성도와 수능 최저 충족 시 가장 합격 확률이 높은 구간입니다." },
+            { cls: "safe", tag: "🛡️ 전략 안전 라인", title: "홍익대·국민대·숭실대 / 지방거점국립대(부경대·전남대 등)", desc: "전공 적합성이 뚜렷한 인기 학과 중심으로 안정 카드를 확보해 두면 심리적 여유가 생깁니다." }
+          ];
+        } else if (tier === "mid3") {
+          return [
+            { cls: "dream", tag: "🚀 역전 도약 라인 (추정)", title: "건국대·동국대·홍익대 / 부산대·경북대(지거국)", desc: `${trackName}에 집중해 주력 과목 2등급 진입 + 통합수능 집중 공략 시 충분히 역전 가능한 목표입니다.` },
+            { cls: "fit", tag: "🎯 핵심 적정 라인 (추정)", title: "인서울 중위권·경기권 주요대 / 부경대·충남대 등 국립대", desc: "내신 3등급대에서는 '학과 선택과 세특 스토리'가 합격의 열쇠! 실무·취업률 높은 유망 학과를 노리세요." },
+            { cls: "safe", tag: "🛡️ 실속·특성화 라인", title: "지역 우수 사립대 장학 트랙 / 취업 특화 계약학과", desc: "간판보다 전공 실무 역량과 자격증·프로젝트 경험이 강한 학과가 취업 경쟁력에서 유리합니다." }
+          ];
+        } else {
+          return [
+            { cls: "dream", tag: "🚀 잠재력 폭발 목표 (추정)", title: "인서울 주요대 · 지방거점국립대(부산대 등)", desc: `아직 성적이 고정되지 않은 지금이 최대 기회! 오늘 나온 ${mbti}×${discMain} 맞춤 공부법으로 6개월만 돌려도 판이 바뀝니다.` },
+            { cls: "fit", tag: "🎯 단계별 1차 목표", title: "주요 과목(국·수·영) 2~3등급 진입 & 세특 1개 완성", desc: "대학 이름부터 걱정하기보다 이번 학기 핵심 과목 2개만 먼저 끌어올리는 '작은 성공'이 가장 중요합니다." },
+            { cls: "safe", tag: "🛡️ 다양한 진로 트랙", title: "특성화 전공 · SW/AI 실무 · 창업/크리에이터 트랙", desc: "대학 입시만이 정답이 아닙니다. 내 강점 분야의 포트폴리오·자격증·실전 경험으로 진로를 넓혀보세요." }
+          ];
+        }
+      }
+
+      function buildAiPromptText() {
+        const { mbti, mc, discMain, discSub, dc, hex, tracks, interestLabel } = state.result;
+        const p = PERSONAS[mbti];
+        const gradeMap = {
+          mid: "중학생 (2030~2032 대입 대상)",
+          high1: "고1~고2 (2028~2029 대입 · 내신 5등급제 & 통합수능)",
+          high3: "고3 (수능 실전 대상)"
+        };
+        const tierMap = {
+          top1: "최상위권 (내신 1등급대 / 상위 10% 이내)",
+          top2: "상위권 (내신 2등급대 / 상위 11~34%)",
+          mid3: "중상위권 (내신 3등급대 / 상위 35~66%)",
+          grow: "잠재력 대기중 (아직 성적 감각 미정 / 지금부터 시작)"
+        };
+
+        return `너는 대한민국 최신 입시(2028~2031 내신 5등급제, 통합수능, 2022 개정 교육과정 고교학점제)와 학습심리에 정통한 1:1 입시·학습 코치야.
+아래는 나의 3대 성향(MBTI·DISC·HEXACO) 학업·진로 진단 결과 데이터야. 이 데이터를 입체적으로 교차 분석해서 나에게 딱 맞는 공부법과 대학 입시 전략을 구체적으로 짜줘.
+
+[3대 성향 학업·진로 정밀 진단 데이터 · by SIO Co., Ltd.]
+
+[1. 기본 정보]
+- 학생: ${state.name || "익명 학생"} / ${gradeMap[state.grade]}
+- 현재 성적대 감각: ${tierMap[state.tier]}
+- 관심 계열/진로: ${interestLabel}
+
+[2. 3대 성향 정밀 진단 수치]
+- 학습 부캐: ${p.nick} (${p.sub})
+- MBTI: ${mbti} (E:${mc.E} vs I:${mc.I} / S:${mc.S} vs N:${mc.N} / T:${mc.T} vs F:${mc.F} / J:${mc.J} vs P:${mc.P})
+- DISC 실전 행동: 주유형 ${discMain}(${DISC_INFO[discMain].name}), 보조유형 ${discSub} (총 8문항 분포: D=${dc.D}, I=${dc.I}, S=${dc.S}, C=${dc.C})
+- HEXACO 6대 학습 지표 (100점 환산):
+  · 정직·원칙(H): ${hex.H}점
+  · 정서·시험긴장(E): ${hex.E}점
+  · 외향·발표력(X): ${hex.X}점
+  · 원만·협업력(A): ${hex.A}점
+  · 성실·계획완결(C): ${hex.C}점
+  · 개방·탐구력(O): ${hex.O}점
+- 대입 전형 적합도(추정): 학생부종합 ${tracks.hakjong}% / 학생부교과 ${tracks.gyogwa}% / 정시(수능) ${tracks.jungsi}% / 논술·면접 ${tracks.nonsul}%
+
+[3. AI 코치에게 요청할 내용]
+1) 위 3가지 검사 수치를 교차 분석해서 내 공부의 숨은 강점과 가장 조심해야 할 함정(벼락치기, 시험 긴장, 완벽주의 등)을 짚어줘.
+2) 내 성향에 딱 맞는 평일·주말/방학 공부 루틴과 국어·영어·수학·탐구 과목별 공부법을 구체적으로 알려줘.
+3) 2028~2031 대입 기준으로 나에게 가장 유리한 추천 학과 5개, 고교학점제 추천 선택과목, 그리고 차별화된 세특(탐구 보고서) 주제 3가지를 추천해줘.
+4) 현재 내 성적대에서 수시(학종·교과)와 정시 비중을 어떻게 잡으면 좋을지, 현실 목표 대학과 점프업 목표 대학까지의 단계별 로드맵을 짜줘.
+5) 내 시험 긴장도(E: ${hex.E}점)와 DISC(${discMain}형)를 고려한 시험장 멘탈 관리법과 슬럼프 탈출법을 알려줘.`;
+      }
+
+      function renderResult() {
+        const { mbti, discMain, discSub, hex, tracks, blendedMajors, blendedSubjects, seteuk } = state.result;
+        const p = PERSONAS[mbti];
+        const dMain = DISC_INFO[discMain];
+        const gradeLabel = { mid: "중학생", high1: "고1~고2 (5등급제)", high3: "고3 수험생" }[state.grade];
+
+        $("resHero").style.background = `linear-gradient(135deg, #0f172a 0%, ${p.color} 60%, ${p.accent} 100%)`;
+        $("resWho").textContent = `${state.name ? state.name + " 학생의" : "나의"} 3대 성향 학업·진로 DNA (${gradeLabel})`;
+        $("resAv").innerHTML = getAvatarSvg(mbti, p.color, p.accent);
+        $("resNick").textContent = p.nick;
+        $("resSub").textContent = p.sub;
+        $("resPills").innerHTML = `
+          <span class="res-pill">MBTI · ${mbti}</span>
+          <span class="res-pill">DISC · ${discMain}${discSub} (${dMain.name})</span>
+          <span class="res-pill">성실성(C) ${hex.C}점 · 탐구력(O) ${hex.O}점</span>
+        `;
+        $("resQuote").textContent = `"${p.quote}"`;
+
+        // AI Prompt
+        $("aiPromptBox").value = buildAiPromptText();
+
+        // Section 1
+        $("discSummaryBox").innerHTML = `
+          <div style="font-size:13px; font-weight:900; color:${dMain.color}; margin-bottom:4px;">⚡ 학교·시험 실전 행동 스타일: ${discMain}형 ${dMain.name} (보조: ${discSub}형)</div>
+          <p style="font-size:13.5px; color:var(--text); word-break:keep-all;">${dMain.desc}</p>
+        `;
+
+        const hexMeta = [
+          { k: "C", n: "성실성 · 계획완결력 (C)", col: "#1e3a8a", tip: "내신·장기전 힘" },
+          { k: "O", n: "개방성 · 탐구/세특력 (O)", col: "#4f46e5", tip: "학종·창의력 힘" },
+          { k: "H", n: "정직 · 원칙 신뢰력 (H)", col: "#0f766e", tip: "자기주도·신뢰" },
+          { k: "X", n: "외향 · 발표/면접력 (X)", col: "#d97706", tip: "면접·조별과제" },
+          { k: "A", n: "원만 · 협업 조율력 (A)", col: "#15803d", tip: "팀워크·교우관계" },
+          { k: "E", n: "정서 · 시험긴장/공감 (E)", col: "#be123c", tip: "높을수록 멘탈관리 필수" }
+        ];
+        $("hexBars").innerHTML = hexMeta.map(m => `
+          <div class="bar-row">
+            <div class="bar-head">
+              <span>${m.n} <small style="color:var(--muted); font-weight:600;">(${m.tip})</small></span>
+              <span style="color:${m.col};">${hex[m.k]}점</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:${hex[m.k]}%; background:${m.col};"></div></div>
+          </div>
+        `).join("");
+
+        // Section 2
+        const insights = [];
+        if (mbti[3] === "P" && hex.C >= 70) {
+          insights.push(`<li class="good"><strong>[반전 DNA: 자유로운 고효율 성실파]</strong> MBTI는 유연형(P)이지만 HEXACO 성실성(C)이 ${hex.C}점으로 높습니다! 빡빡한 시간표보다 '오늘 끝낼 핵심 3문제/3강' 방식의 자율 목표를 주면 J형 못지않은 성과를 냅니다.</li>`);
+        } else if (mbti[3] === "P" && hex.C < 70) {
+          insights.push(`<li class="warn"><strong>[주의 DNA: 벼락치기 중독 경보]</strong> 유연형(P) + 성실성(${hex.C}점) 조합은 평소엔 미루다 시험 3일 전 밤새우기 쉽습니다. 2028~2031 <strong>내신 5등급제</strong>에서는 사소한 실수 한 번이 등급을 가르므로, 매일 '최소 30분 고정 루틴'부터 잠가두세요!</li>`);
+        } else {
+          insights.push(`<li class="good"><strong>[강점 DNA: 흔들리지 않는 내신 페이스메이커]</strong> 계획형(J) 성향과 성실성(${hex.C}점)이 만나 장기 레이스에 매우 강합니다. 내신 5등급제와 꾸준한 기출 회독에서 최상위권 진입 확률이 높습니다.</li>`);
+        }
+
+        if (hex.E >= 75) {
+          insights.push(`<li class="warn"><strong>[멘탈 처방: 시험장 긴장도 높음 (${hex.E}점)]</strong> 실력은 좋은데 시험장만 가면 떨려서 평소보다 점수가 덜 나올 수 있습니다. 평소 집에서 OMR 카드와 스톱워치를 켜고 '실전 모의고사 예행연습'을 주 1회 이상 해두면 점수가 확 올라갑니다.</li>`);
+        } else {
+          insights.push(`<li class="good"><strong>[멘탈 강점: 실전 강심장 DNA]</strong> 시험 긴장도(${hex.E}점)가 안정적이어서, 큰 시험(수능·면접)에서 오히려 평소보다 잘 보는 타입입니다.</li>`);
+        }
+
+        if (hex.O >= 75) {
+          insights.push(`<li class="good"><strong>[세특 치트키: 호기심·탐구력 최상급 (${hex.O}점)]</strong> 단순 암기보다 '왜?'를 파고드는 보고서·탐구 활동에서 교수님 눈에 띄는 학생부(세특)를 만들 재능이 탁월합니다.</li>`);
+        } else {
+          insights.push(`<li><strong>[실속 강점: 검증된 정석 학습파]</strong> 뜬구름 잡는 탐구보다 교과서 핵심 개념과 기출 유형을 정확히 마스터하는 정공법이 성적 상승에 가장 빠릅니다.</li>`);
+        }
+        $("crossInsights").innerHTML = insights.join("");
+
+        // Section 3
+        $("majorTags").innerHTML = blendedMajors.map(m => `<span class="tag">${m}</span>`).join("");
+        $("subjTags").innerHTML = blendedSubjects.map(s => `<span class="tag subj">${s}</span>`).join("");
+        $("seteukList").innerHTML = seteuk.map((t, i) => `<li class="teal"><strong>추천 주제 ${i + 1}.</strong> ${t}</li>`).join("");
+
+        const gradeMsg = {
+          mid: "<strong>중학생 핵심 포인트:</strong> 고등학교 입학 전 '국·영·수 기본기 + 독서 습관'이 대입의 70%를 결정합니다. 2028 대입개편 이후 통합사회·통합과학이 수능 필수 과목이므로, 중등 사회·과학 개념을 대충 넘기지 마세요!",
+          high1: "<strong>고1~고2 핵심 포인트 (2028~2029 대입):</strong> 내신 5등급제(1등급 상위 10%)에서는 등급 변별력이 줄어든 대신 <strong>진로선택 과목 이수 + 세특(탐구 깊이) + 면접/수능</strong>의 영향력이 커졌습니다. 위 추천 선택과목과 세특 주제를 연결해 보세요.",
+          high3: "<strong>고3 핵심 포인트:</strong> 지금은 새로운 공부법을 실험하기보다, 나에게 가장 유리한 주력 전형(수시 vs 정시)에 시간을 집중하고 취약 단원 기출 오답만 압축 회독할 타이밍입니다."
+        }[state.grade];
+        $("gradeAdvice").innerHTML = gradeMsg;
+
+        // Section 4
+        const trMeta = [
+          { k: "hakjong", n: "학생부종합전형 (세특·탐구·면접)", col: "#4f46e5" },
+          { k: "gyogwa", n: "학생부교과전형 (내신 5등급제 성실도)", col: "#0f766e" },
+          { k: "jungsi", n: "정시 수능전형 (통합수능 실전력)", col: "#1e3a8a" },
+          { k: "nonsul", n: "논술·제시문 면접 (사고·문제해결력)", col: "#b45309" }
+        ].sort((a, b) => tracks[b.k] - tracks[a.k]);
+
+        $("trackBars").innerHTML = trMeta.map((m, idx) => `
+          <div class="bar-row">
+            <div class="bar-head">
+              <span>${idx === 0 ? "★ 최우선 추천 · " : ""}${m.n}</span>
+              <span style="color:${m.col};">${tracks[m.k]}% 적합</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:${tracks[m.k]}%; background:${m.col};"></div></div>
+          </div>
+        `).join("");
+
+        const univs = getUnivSpectrum(state.tier, hex, mbti, discMain, tracks);
+        $("univGrid").innerHTML = univs.map(u => `
+          <div class="univ-box ${u.cls}">
+            <span>${u.tag}</span>
+            <strong>${u.title}</strong>
+            <p>${u.desc}</p>
+          </div>
+        `).join("");
+
+        // Section 5
+        $("studyPlan").innerHTML = `
+          <li class="good"><strong>1. 나만의 필승 공부법:</strong> ${p.studyStyle}</li>
+          <li><strong>2. 추천 공부 환경 &amp; 도구:</strong> ${p.env}</li>
+          <li class="teal"><strong>3. 성향별 추천 1일 공부 리듬:</strong> ${p.routine}</li>
+          <li><strong>4. DISC(${discMain}형) 동기부여 팁:</strong> ${dMain.desc}</li>
+          <li class="warn"><strong>5. 절대 피해야 할 망하는 공부 습관:</strong> ${p.danger}</li>
+        `;
+      }
+
+      /* ==================== 7. PNG CARD GENERATOR (1080 x 1350) ==================== */
+      function buildPngCard() {
+        if (!state.result) return;
+        const { mbti, discMain, discSub, hex, tracks, blendedMajors, blendedSubjects } = state.result;
+        const p = PERSONAS[mbti];
+        const c = document.createElement("canvas");
+        c.width = 1080;
+        c.height = 1350;
+        const ctx = c.getContext("2d");
+
+        ctx.fillStyle = "#f1f5f9";
+        ctx.fillRect(0, 0, 1080, 1350);
+
+        const grad = ctx.createLinearGradient(0, 0, 1080, 500);
+        grad.addColorStop(0, "#0f172a");
+        grad.addColorStop(0.6, p.color);
+        grad.addColorStop(1, p.accent);
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 1080, 500);
+
+        ctx.textAlign = "center";
+        ctx.fillStyle = "rgba(255,255,255,0.88)";
+        ctx.font = "700 28px 'Malgun Gothic', sans-serif";
+        ctx.fillText(state.name ? `${state.name} 학생의 3대 성향 학업·진로 DNA` : "나의 3대 성향 학업·진로 DNA", 540, 86);
+
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "900 54px 'Malgun Gothic', sans-serif";
+        ctx.fillText(p.nick, 540, 210);
+
+        ctx.fillStyle = "rgba(255,255,255,0.92)";
+        ctx.font = "700 27px 'Malgun Gothic', sans-serif";
+        ctx.fillText(p.sub, 540, 270);
+
+        ctx.fillStyle = "#fde68a";
+        ctx.font = "800 28px 'Malgun Gothic', sans-serif";
+        ctx.fillText(`MBTI ${mbti}  ·  DISC ${discMain}${discSub}  ·  성실(C) ${hex.C}점  ·  탐구(O) ${hex.O}점`, 540, 345);
+
+        ctx.fillStyle = "rgba(0,0,0,0.22)";
+        ctx.fillRect(90, 390, 900, 74);
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "700 24px 'Malgun Gothic', sans-serif";
+        ctx.fillText(`"${p.quote}"`, 540, 437);
+
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(56, 535, 968, 720);
+        ctx.textAlign = "left";
+
+        function wrap(text, x, y, maxW, lh) {
+          const words = text.split(" ");
+          let line = "", cy = y;
+          for (let i = 0; i < words.length; i++) {
+            const test = line + words[i] + " ";
+            if (ctx.measureText(test).width > maxW && i > 0) {
+              ctx.fillText(line.trim(), x, cy);
+              line = words[i] + " ";
+              cy += lh;
+            } else {
+              line = test;
+            }
+          }
+          ctx.fillText(line.trim(), x, cy);
+          return cy + lh;
+        }
+
+        let y = 602;
+        ctx.fillStyle = p.color;
+        ctx.font = "900 30px 'Malgun Gothic', sans-serif";
+        ctx.fillText("🎓 추천 학과 & 고교학점제 선택과목", 96, y);
+        y += 46;
+        ctx.fillStyle = "#1e293b";
+        ctx.font = "700 25px 'Malgun Gothic', sans-serif";
+        y = wrap("• 추천 학과: " + blendedMajors.join(", "), 96, y, 888, 36) + 8;
+        y = wrap("• 추천 과목: " + blendedSubjects.join(", "), 96, y, 888, 36) + 26;
+
+        ctx.fillStyle = "#0f766e";
+        ctx.font = "900 30px 'Malgun Gothic', sans-serif";
+        ctx.fillText("📚 나만의 필승 공부 전략", 96, y);
+        y += 46;
+        ctx.fillStyle = "#1e293b";
+        ctx.font = "500 24px 'Malgun Gothic', sans-serif";
+        y = wrap("• 공부법: " + p.studyStyle, 96, y, 888, 36) + 10;
+        y = wrap("• 최적 환경: " + p.env, 96, y, 888, 36) + 10;
+        ctx.fillStyle = "#be123c";
+        y = wrap("• 주의할 습관: " + p.danger, 96, y, 888, 36) + 18;
+
+        const bestTr = Object.entries(tracks).sort((a, b) => b[1] - a[1])[0];
+        const trLbl = { hakjong: "학생부종합(세특·면접)", gyogwa: "학생부교과(5등급 내신)", jungsi: "정시(통합수능)", nonsul: "논술·제시문면접" }[bestTr[0]];
+        ctx.fillStyle = "#1e3a8a";
+        ctx.font = "900 26px 'Malgun Gothic', sans-serif";
+        ctx.fillText(`★ 최우선 대입 전형 적합도: ${trLbl} (${bestTr[1]}%)`, 96, Math.min(1215, y + 14));
+
+        ctx.textAlign = "center";
+        ctx.fillStyle = "#64748b";
+        ctx.font = "700 23px 'Malgun Gothic', sans-serif";
+        ctx.fillText("중·고등학생 3대 성향(MBTI·DISC·HEXACO) 학업·진로 정밀 진단  |  by SIO Co., Ltd.", 540, 1304);
+
+        lastPngUrl = c.toDataURL("image/png");
+        $("pngImg").src = lastPngUrl;
+        $("modalPng").classList.remove("hidden");
+      }
+
+      /* ==================== 8. SAFE EVENT BINDING ==================== */
+      function init() {
+        $("brandHome").addEventListener("click", goHome);
+        $("btnTopHome").addEventListener("click", goHome);
+        $("btnRestart").addEventListener("click", goHome);
+        $("btnStart").addEventListener("click", startTest);
+        $("btnSample").addEventListener("click", runSamplePreview);
+
+        $("btnPrev").addEventListener("click", () => {
+          clearTimeout(autoTimer);
+          if (state.idx > 0) { state.idx--; renderQuestion(); }
+        });
+
+        $("btnNext").addEventListener("click", () => {
+          clearTimeout(autoTimer);
+          if (state.answers[state.idx] === null) { showToast("답변을 하나 선택해 주세요!"); return; }
+          if (state.idx < ALL_Q.length - 1) { state.idx++; renderQuestion(); }
+          else computeResult();
+        });
+
+        $("btnCopyAi").addEventListener("click", () => {
+          const box = $("aiPromptBox");
+          if (!box) return;
+          box.focus();
+          box.select();
+          copyText(box.value, "🤖 AI 입시·공부 코칭 프롬프트가 복사되었습니다! 제미나이/챗GPT에 붙여넣어 보세요.");
+        });
+
+        $("btnCopyShort").addEventListener("click", () => {
+          if (!state.result) return;
+          const { mbti, discMain, discSub, hex, tracks, blendedMajors, blendedSubjects } = state.result;
+          const p = PERSONAS[mbti];
+          const bestTr = Object.entries(tracks).sort((a, b) => b[1] - a[1])[0];
+          const trLbl = { hakjong: "학생부종합(세특·면접)", gyogwa: "학생부교과(내신 5등급제)", jungsi: "정시(통합수능)", nonsul: "논술·면접" }[bestTr[0]];
+          const txt =
+            `[${state.name ? state.name + " 학생의 " : ""}3대 성향 학업·진로 리포트]\n` +
+            `• 부캐: ${p.nick} (MBTI: ${mbti} / DISC: ${discMain}${discSub})\n` +
+            `• 핵심 지수: 성실성(C) ${hex.C}점 · 탐구력(O) ${hex.O}점 · 시험긴장(E) ${hex.E}점\n` +
+            `• 최우선 추천 전형: ${trLbl} (${bestTr[1]}%)\n` +
+            `• 추천 학과: ${blendedMajors.join(", ")}\n` +
+            `• 추천 선택과목: ${blendedSubjects.join(", ")}\n` +
+            `• 필승 공부법: ${p.studyStyle}\n(by SIO Co., Ltd.)`;
+          copyText(txt, "간단 요약 리포트가 복사되었습니다!");
+        });
+
+        $("btnSavePng").addEventListener("click", buildPngCard);
+        $("btnClosePng").addEventListener("click", () => $("modalPng").classList.add("hidden"));
+        $("modalPng").addEventListener("click", (e) => {
+          if (e.target === $("modalPng")) $("modalPng").classList.add("hidden");
+        });
+        $("btnDlPng").addEventListener("click", () => {
+          if (!lastPngUrl || !state.result) return;
+          const a = document.createElement("a");
+          a.download = `학업진로DNA_${state.result.mbti}_${state.name || "결과"}_SIO.png`;
+          a.href = lastPngUrl;
+          a.click();
+          showToast("결과 카드 이미지가 저장되었습니다!");
+        });
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
